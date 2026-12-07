@@ -138,7 +138,7 @@ function WalkthroughCard({ item, onOpen }) {
         <button
           type="button"
           className={`wt-media${hovering ? " is-hovering" : ""}`}
-          onClick={(event) => onOpen(item, event.currentTarget)}
+          onClick={(event) => onOpen(item, event.currentTarget, "play_button")}
           aria-label={`Play walkthrough: ${item.title}`}
         >
           <img className="wt-media__poster" src={item.poster} alt={item.alt} loading="lazy" decoding="async" />
@@ -168,7 +168,7 @@ function WalkthroughCard({ item, onOpen }) {
 
         <div className="wt-card__body">
           <h3 className="wt-card__title">
-            <button type="button" onClick={(event) => onOpen(item, event.currentTarget)}>
+            <button type="button" onClick={(event) => onOpen(item, event.currentTarget, "title")}>
               {item.title}
             </button>
           </h3>
@@ -245,12 +245,19 @@ export default function WalkthroughSection() {
     const watch = new URLSearchParams(window.location.search).get("watch");
     if (!watch) return;
     const item = WALKTHROUGHS.find((entry) => entry.id === watch);
-    if (item) setActiveItem(item);
+    if (!item) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "walkthrough_open", { walkthrough_id: item.id, trigger: "deep_link" });
+    }
+    setActiveItem(item);
   }, []);
 
-  const openModal = (item, trigger) => {
+  const openModal = (item, trigger, source = "unknown") => {
     window.dispatchEvent(new Event("wt:pause-previews"));
     triggerRef.current = trigger;
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "walkthrough_open", { walkthrough_id: item.id, trigger: source });
+    }
     setActiveItem(item);
   };
 
@@ -308,10 +315,10 @@ export default function WalkthroughSection() {
             <p>Pair these walkthroughs with my client case studies to see the traffic, AI visibility, and call volume behind the process.</p>
           </div>
           <div className="wt__cta-actions">
-            <a className="btn btn--amber" href="/work/">
+            <a className="btn btn--amber" href="/work/" data-wt-cta="view_case_studies">
               View case studies <span className="arrow" aria-hidden="true">→</span>
             </a>
-            <a className="btn wt__cta-ghost" href="/about/#contact">
+            <a className="btn wt__cta-ghost" href="/about/#contact" data-wt-cta="get_in_touch">
               Get in touch <span className="arrow" aria-hidden="true">→</span>
             </a>
           </div>

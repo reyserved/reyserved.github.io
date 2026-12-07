@@ -10,6 +10,85 @@ export default function WalkthroughModal({ item, onClose, triggerRef }) {
   const closeRef = useRef(null);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof window.gtag !== "function") return undefined;
+    const track = (name, params) => window.gtag("event", name, params);
+    let engagedSeconds = 0;
+    let lastTime = null;
+    let engageSent = false;
+    let timeSent = false;
+    let completeSent = false;
+    const milestones = { 25: false, 50: false, 75: false };
+
+    const percent = () => {
+      const duration = video.duration || item.durationSeconds;
+      return duration > 0 ? Math.min(100, Math.round((video.currentTime / duration) * 100)) : 0;
+    };
+
+    const onPlay = () => {
+      lastTime = video.currentTime;
+      clearInterval(heartbeat);
+      heartbeat = window.setInterval(pushTime, 1000);
+      if (!engageSent) {
+        engageSent = true;
+        track("walkthrough_engage", { walkthrough_id: item.id });
+      }
+    };
+    let heartbeat = 0;
+    const pushTime = () => {
+      if (video.paused) return;
+      if (lastTime != null) {
+        const delta = video.currentTime - lastTime;
+        if (delta > 0 && delta < 2) engagedSeconds += delta;
+      }
+      lastTime = video.currentTime;
+      const pct = percent();
+      [25, 50, 75].forEach((mark) => {
+        if (!milestones[mark] && pct >= mark) {
+          milestones[mark] = true;
+          track("walkthrough_progress", { walkthrough_id: item.id, percent: mark });
+        }
+      });
+    };
+    const onSeeked = () => {
+      lastTime = video.currentTime;
+    };
+    const onEnded = () => {
+      if (!completeSent) {
+        completeSent = true;
+        track("walkthrough_complete", {
+          walkthrough_id: item.id,
+          duration_seconds: Math.round(video.duration || item.durationSeconds),
+        });
+      }
+      flushTime();
+    };
+    const flushTime = () => {
+      clearInterval(heartbeat);
+      if (timeSent || engagedSeconds < 2) return;
+      timeSent = true;
+      track("walkthrough_time", {
+        walkthrough_id: item.id,
+        engaged_seconds: Math.round(engagedSeconds),
+        watch_percent: percent(),
+      });
+    };
+
+    video.addEventListener("play", onPlay);
+    video.addEventListener("seeked", onSeeked);
+    video.addEventListener("ended", onEnded);
+    window.addEventListener("pagehide", flushTime);
+    return () => {
+      flushTime();
+      clearInterval(heartbeat);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("seeked", onSeeked);
+      video.removeEventListener("ended", onEnded);
+      window.removeEventListener("pagehide", flushTime);
+    };
+  }, [item]);
+
+  useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
@@ -60,9 +139,6 @@ export default function WalkthroughModal({ item, onClose, triggerRef }) {
     };
 
     document.addEventListener("keydown", handleKey);
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "walkthrough_open", { walkthrough_id: item.id });
-    }
 
     return () => {
       document.removeEventListener("keydown", handleKey);
@@ -71,11 +147,19 @@ export default function WalkthroughModal({ item, onClose, triggerRef }) {
     };
   }, [item, onClose, triggerRef]);
 
-  const seekTo = (seconds) => {
+  const seekTo = (seconds, index, label) => {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = seconds;
     video.play().catch(() => {});
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "walkthrough_chapter", {
+        walkthrough_id: item.id,
+        chapter_index: index,
+        chapter_label: label,
+        chapter_seconds: seconds,
+      });
+    }
   };
 
   return (
@@ -120,12 +204,12 @@ export default function WalkthroughModal({ item, onClose, triggerRef }) {
         </p>
 
         <div className="wt-modal__chapters" aria-label="Chapters">
-          {item.chapters.map((chapter) => (
+          {item.chapters.map((chapter, index) => (
             <button
               key={chapter.at}
               type="button"
               className="wt-modal__chapter"
-              onClick={() => seekTo(chapter.at)}
+              onClick={() => seekTo(chapter.at, index, chapter.label)}
             >
               <span className="wt-modal__chapter-time">{formatTime(chapter.at)}</span>
               {chapter.label}

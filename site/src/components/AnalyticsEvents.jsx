@@ -21,8 +21,28 @@ export default function AnalyticsEvents() {
           track("contact_click", { method: "email" });
         } else if (href.includes("linkedin.com") || href.includes("github.com")) {
           track("outbound_click", { link_text: text, link_url: href });
-        } else if (link.classList.contains("btn") || link.closest(".case-nav")) {
+        } else if ((link.classList.contains("btn") || link.closest(".case-nav")) && !link.dataset.wtCta) {
           track("cta_click", { link_text: text, link_url: href });
+        }
+      }
+
+      const walkthroughCta = target.closest("[data-wt-cta]");
+      if (walkthroughCta) {
+        const destination = walkthroughCta.getAttribute("href") || "";
+        track("walkthrough_cta_click", {
+          cta: walkthroughCta.dataset.wtCta || "",
+          destination,
+        });
+        const plainClick = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+        if (destination && plainClick) {
+          event.preventDefault();
+          // Force gtag to flush the queued CTA beacon before the page unloads.
+          try {
+            window.dispatchEvent(new Event("pagehide"));
+          } catch {}
+          window.setTimeout(() => {
+            window.location.assign(destination);
+          }, 120);
         }
       }
 

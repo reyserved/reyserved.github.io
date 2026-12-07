@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
             function gtag(){dataLayer.push(arguments);}
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', 'G-7FQVEZGK52');
+            gtag('config', 'G-7FQVEZGK52', { transport_type: 'beacon' });
           `}
         </Script>
       </head>
