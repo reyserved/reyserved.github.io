@@ -1,6 +1,7 @@
 import StackGrid from "../../components/StackGrid";
 import AboutPageCarousel from "../../components/AboutPageCarousel";
 import AboutAutomationStrip from "../../components/AboutAutomationStrip";
+import AboutWalkthroughStrip from "../../components/AboutWalkthroughStrip";
 
 export const metadata = {
   title: "About — Reymart",
@@ -76,6 +77,8 @@ export default function AboutPage() {
         </div>
 
         <AboutAutomationStrip />
+
+        <AboutWalkthroughStrip />
 
         <section className="about-pages">
           <div className="about-pages__copy">

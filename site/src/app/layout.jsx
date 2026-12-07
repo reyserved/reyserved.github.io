@@ -8,6 +8,7 @@ import "../styles/stack.css";
 import "../styles/automation.css";
 import "../styles/home-v2.css";
 import "../styles/landing-pages.css";
+import "../styles/walkthroughs.css";
 import Script from "next/script";
 import SiteNav from "../components/SiteNav";
 import ClientEffects from "../components/ClientEffects";
