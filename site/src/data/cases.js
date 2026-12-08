@@ -7,6 +7,7 @@ export const CASES =   {
       "pill": "Credit union · Financial services",
       "title": "How we measured Service Credit Union's visibility in AI answers",
       "lede": "I audited eight priority pages and used Semrush and Google Search Console to see which pages AI tools cited and how often the site appeared in Google's AI features.",
+      "metaDescription": "How I measured Service Credit Union's visibility in AI answers: 169,000 to 180,938 generative AI impressions and cited prompts from 8 to 26.",
       "meta": [
         [
           "Client",
@@ -18,7 +19,7 @@ export const CASES =   {
         ],
         [
           "Period",
-          "Jul 12 – Sep 7, 2026 (Semrush)<br>August 2026 (GSC)"
+          "Jul 12 - Sep 7, 2026 (Semrush)<br>August 2026 (GSC)"
         ],
         [
           "Data",
@@ -56,12 +57,12 @@ export const CASES =   {
         [
           "888 → 892",
           "Citations across AI platforms",
-          "Semrush · Jul 12–Aug 11 vs. Aug 8–Sep 7, 2026"
+          "Semrush · Jul 12-Aug 11 vs. Aug 8-Sep 7, 2026"
         ],
         [
           "363 → 382",
           "Pages cited in AI answers",
-          "Semrush · Jul 12–Aug 11 vs. Aug 8–Sep 7, 2026"
+          "Semrush · Jul 12-Aug 11 vs. Aug 8-Sep 7, 2026"
         ],
         [
           "8 → 26",
@@ -90,6 +91,7 @@ export const CASES =   {
       "pill": "Family law · Legal services",
       "title": "Helping Georgia families find clearer answers in search",
       "lede": "I mapped 151 family law queries and used that research to shape content briefs, page updates, and local SEO for TDE Family Law.",
+      "metaDescription": "Answer-first content and local strategy for a Georgia family law firm: +19.5% query impressions, prenup clicks 4 to 14, and +51.5% GBP calls.",
       "meta": [
         [
           "Client",
@@ -101,7 +103,7 @@ export const CASES =   {
         ],
         [
           "Period",
-          "Mar 7 – Apr 3, 2026<br>vs Feb 7 – Mar 6, 2026"
+          "Mar 7 - Apr 3, 2026<br>vs Feb 7 - Mar 6, 2026"
         ],
         [
           "Data",
@@ -134,12 +136,12 @@ export const CASES =   {
         [
           "+19.5%",
           "Impressions from the filtered query set (19,783 → 23,637)",
-          "Google Search Console · Mar 7–Apr 3 vs. Feb 7–Mar 6, 2026"
+          "Google Search Console · Mar 7-Apr 3 vs. Feb 7-Mar 6, 2026"
         ],
         [
           "+14.5%",
           "Clicks from the filtered query set (166 → 190)",
-          "Google Search Console · Mar 7–Apr 3 vs. Feb 7–Mar 6, 2026"
+          "Google Search Console · Mar 7-Apr 3 vs. Feb 7-Mar 6, 2026"
         ],
         [
           "+45.0%",
@@ -173,6 +175,7 @@ export const CASES =   {
       "pill": "Insurance · Independent agency",
       "title": "Rebuilding Dream Assurance's site for search",
       "lede": "I led the site migration and SEO work for an independent insurance agency. From December 2025 through February 2026, organic clicks rose 63% and impressions rose 104.8% compared with September through November.",
+      "metaDescription": "How a 2025 site migration and answer-first structure lifted Dream Assurance to +104.8% impressions and +63.0% clicks, with AI Overview keywords from 4 to 65.",
       "meta": [
         [
           "Client",
@@ -180,11 +183,11 @@ export const CASES =   {
         ],
         [
           "My role",
-          "Part-time project work<br>Dec 2023 – Dec 2025"
+          "Part-time project work<br>Dec 2023 - Dec 2025"
         ],
         [
           "Period",
-          "Optimization Oct 2025 · Migration Nov 2025<br>GSC results Sep 2025 – Mar 2026"
+          "Optimization Oct 2025 · Migration Nov 2025<br>GSC results Sep 2025 - Mar 2026"
         ],
         [
           "Data",
@@ -217,12 +220,12 @@ export const CASES =   {
         [
           "+63.0%",
           "Organic search clicks (324 → 528)",
-          "Google Search Console · Dec 2025–Feb 2026 vs. Sep–Nov 2025"
+          "Google Search Console · Dec 2025-Feb 2026 vs. Sep-Nov 2025"
         ],
         [
           "+104.8%",
           "Organic search impressions (116,744 → 239,084)",
-          "Google Search Console · Dec 2025–Feb 2026 vs. Sep–Nov 2025"
+          "Google Search Console · Dec 2025-Feb 2026 vs. Sep-Nov 2025"
         ],
         [
           "4 → 65",

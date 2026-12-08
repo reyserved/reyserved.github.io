@@ -1,9 +1,17 @@
 import WalkthroughSection from "../../components/WalkthroughSection";
 
+const WALKTHROUGHS_DESCRIPTION = "Four internal training screen walkthroughs: Elementor and Spectra page builds, Yoast and Rank Math schema fixes, Claude QA checks, and GBP publishing.";
+
 export const metadata = {
-  title: "Walkthroughs — Reymart",
-  description:
-    "Four internal training screen walkthroughs covering WordPress builds, schema debugging, Claude QA checks, and Google Business Profile publishing.",
+  title: "Walkthroughs",
+  description: WALKTHROUGHS_DESCRIPTION,
+  openGraph: {
+    title: "SEO and CMS walkthroughs",
+    description: WALKTHROUGHS_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+  },
+  twitter: { card: "summary", title: "SEO and CMS walkthroughs", description: WALKTHROUGHS_DESCRIPTION },
 };
 
 export default function WalkthroughsPage() {

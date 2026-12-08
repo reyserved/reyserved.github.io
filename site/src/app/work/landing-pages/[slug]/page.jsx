@@ -9,9 +9,17 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getLandingPage(slug);
   if (!project) return {};
+  const title = `${project.client}: ${project.shortTitle}`;
   return {
-    title: `${project.client}: ${project.shortTitle} | Reymart`,
+    title,
     description: project.summary,
+    openGraph: {
+      title,
+      description: project.summary,
+      type: "article",
+      siteName: "Reymart Sarigumba",
+    },
+    twitter: { card: "summary", title, description: project.summary },
     robots: { index: false, follow: false, nocache: true },
   };
 }

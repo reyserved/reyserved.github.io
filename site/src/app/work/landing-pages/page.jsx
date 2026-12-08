@@ -1,10 +1,18 @@
 import LandingGallery from "../../../components/LandingGallery";
 import { LANDING_PAGES } from "../../../data/landingPages";
 
+const GALLERY_DESCRIPTION = "Ten responsive landing and service page builds across legal, finance, manufacturing, and B2B, from brief to CMS handoff.";
+
 export const metadata = {
-  title: "Landing page gallery | Reymart",
-  description:
-    "Explore ten responsive landing pages, service pages, and project galleries built for Rocket Clicks clients across paid search and organic SEO.",
+  title: "Landing page gallery",
+  description: GALLERY_DESCRIPTION,
+  openGraph: {
+    title: "Landing page builds",
+    description: GALLERY_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+  },
+  twitter: { card: "summary", title: "Landing page builds", description: GALLERY_DESCRIPTION },
   robots: { index: false, follow: false, nocache: true },
 };
 

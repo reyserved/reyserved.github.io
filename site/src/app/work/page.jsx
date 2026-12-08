@@ -2,9 +2,18 @@ import CaseAccordion from "../../components/CaseAccordion";
 import WinCard from "../../components/WinCard";
 import { ROCKET_WINS, EARLIER_WINS, BUSINESS_IMPACT } from "../../data/wins";
 
+const WORK_DESCRIPTION = "Three deep SEO and GEO case studies with dated, source-labeled results, plus selected client wins from agency and in-house work.";
+
 export const metadata = {
-  title: "Case studies and SEO wins — Reymart",
-  description: "Three detailed SEO and GEO case studies plus source-labeled client wins.",
+  title: "Case studies",
+  description: WORK_DESCRIPTION,
+  openGraph: {
+    title: "SEO and GEO case studies",
+    description: WORK_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+  },
+  twitter: { card: "summary", title: "SEO and GEO case studies", description: WORK_DESCRIPTION },
 };
 
 function WinCards({ items }) {

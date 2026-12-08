@@ -68,7 +68,7 @@ export default function ProofDashboard() {
             <div className="card__head">
               <div>
                 <h3 className="card__title" id="card-ai"><span className="card__icon" aria-hidden="true">◔</span>AI feature visibility</h3>
-                <p className="card__subtitle">Service Credit Union · GSC & monthly reporting, Jul–Aug 2026</p>
+                <p className="card__subtitle">Service Credit Union · GSC & monthly reporting, Jul-Aug 2026</p>
               </div>
               <span className="card__top-metric">+7.1% MoM</span>
             </div>
@@ -84,7 +84,7 @@ export default function ProofDashboard() {
             <div className="card__head">
               <div>
                 <h3 className="card__title" id="card-citations"><span className="card__icon" aria-hidden="true">≣</span>Cited prompts by page</h3>
-                <p className="card__subtitle">Semrush · Aug 8 – Sep 7 vs Jul 12 – Aug 11, 2026</p>
+                <p className="card__subtitle">Semrush · Aug 8 - Sep 7 vs Jul 12 - Aug 11, 2026</p>
               </div>
               <span className="card__top-metric">888 → 892 total</span>
             </div>
@@ -96,16 +96,16 @@ export default function ProofDashboard() {
             <div className="card__head">
               <div>
                 <h3 className="card__title" id="card-local"><span className="card__icon" aria-hidden="true">◠</span>Organic growth</h3>
-                <p className="card__subtitle">Dream Assurance · GSC, Dec 2025 – Feb 2026 vs Sep–Nov 2025</p>
+                <p className="card__subtitle">Dream Assurance · GSC, Dec 2025 - Feb 2026 vs Sep-Nov 2025</p>
               </div>
               <span className="card__top-metric">+104.8%</span>
             </div>
             <div className="metric-big"><span data-count="104.8" data-decimals="1" data-prefix="+" data-suffix="%">+104.8%</span></div>
-            <p className="metric-caption">Impressions, Dec 2025 – Feb 2026 vs the previous quarter</p>
+            <p className="metric-caption">Impressions, Dec 2025 - Feb 2026 vs the previous quarter</p>
             <div className="submetrics">
               <div><div className="submetric-value">+63.0%</div><div className="submetric-label">Clicks</div></div>
               <div><div className="submetric-value">324 → 528</div><div className="submetric-label">Quarterly clicks</div></div>
-              <div><div className="submetric-value">239,084</div><div className="submetric-label">Impressions, Dec 2025 – Feb 2026</div></div>
+              <div><div className="submetric-value">239,084</div><div className="submetric-label">Impressions, Dec 2025 - Feb 2026</div></div>
             </div>
           </article>
 
@@ -114,15 +114,15 @@ export default function ProofDashboard() {
               <div className="card__head">
                 <div>
                   <h3 className="card__title" id="card-aurit"><span className="card__icon" aria-hidden="true">⌁</span>AI Overview trend</h3>
-                  <p className="card__subtitle">Dream Assurance · Semrush SERP Features Trend, Jul 2025 – Mar 2026</p>
+                  <p className="card__subtitle">Dream Assurance · Semrush SERP Features Trend, Jul 2025 - Mar 2026</p>
                 </div>
                 <span className="card__top-metric">4 → 65</span>
               </div>
               <div className="metric-big"><span data-count="65">65</span></div>
               <p className="metric-caption">AI Overview keywords in March 2026, up from 4 in July 2025 and 21 in December 2025</p>
               <div className="submetrics">
-                <div><div className="submetric-value">+63.0%</div><div className="submetric-label">Clicks, Dec 2025 – Feb 2026</div></div>
-                <div><div className="submetric-value">78.3K</div><div className="submetric-label">Post-migration AI impressions, May–Nov 2026</div></div>
+                <div><div className="submetric-value">+63.0%</div><div className="submetric-label">Clicks, Dec 2025 - Feb 2026</div></div>
+                <div><div className="submetric-value">78.3K</div><div className="submetric-label">Post-migration AI impressions, May-Nov 2026</div></div>
                 <div><div className="submetric-value">11 → 194</div><div className="submetric-label">People also ask</div></div>
               </div>
             </div>

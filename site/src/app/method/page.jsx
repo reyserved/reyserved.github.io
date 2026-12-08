@@ -1,6 +1,15 @@
+const METHOD_DESCRIPTION = "The six-stage SEO and GEO process behind the case studies: research, architecture, content systems, page builds, measurement, and QA.";
+
 export const metadata = {
-  title: "Method — Reymart",
-  description: "The six-stage SEO and GEO operating model used across the case studies.",
+  title: "Method",
+  description: METHOD_DESCRIPTION,
+  openGraph: {
+    title: "SEO and GEO method",
+    description: METHOD_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+  },
+  twitter: { card: "summary", title: "SEO and GEO method", description: METHOD_DESCRIPTION },
 };
 
 const STAGES = [

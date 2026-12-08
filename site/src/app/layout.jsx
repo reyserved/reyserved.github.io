@@ -14,10 +14,26 @@ import SiteNav from "../components/SiteNav";
 import ClientEffects from "../components/ClientEffects";
 import AnalyticsEvents from "../components/AnalyticsEvents";
 
+const SITE_DESCRIPTION = "Senior SEO & GEO Specialist with 6+ years in agency and in-house roles. Client case studies, live walkthroughs, page builds, and SEO automation projects.";
+
 export const metadata = {
-  title: "Reymart — SEO & GEO Specialist",
-  description:
-    "Reymart Sarigumba is a Senior SEO & GEO Specialist building answer-first content, technical SEO workflows, and AI visibility programs. View client case studies, landing pages, and live automations.",
+  title: {
+    default: "Reymart Sarigumba · SEO & GEO Specialist",
+    template: "%s · Reymart Sarigumba",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: "Reymart Sarigumba · SEO & GEO Specialist",
+    description: SITE_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Reymart Sarigumba · SEO & GEO Specialist",
+    description: SITE_DESCRIPTION,
+  },
   robots: { index: false, follow: false, nocache: true },
 };
 

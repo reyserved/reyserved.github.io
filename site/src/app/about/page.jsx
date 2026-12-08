@@ -3,40 +3,49 @@ import AboutPageCarousel from "../../components/AboutPageCarousel";
 import AboutAutomationStrip from "../../components/AboutAutomationStrip";
 import AboutWalkthroughStrip from "../../components/AboutWalkthroughStrip";
 
+const ABOUT_DESCRIPTION = "Background and ways of working: 6+ years across agency and in-house SEO, with page builds, AI visibility measurement, and automation projects.";
+
 export const metadata = {
-  title: "About — Reymart",
-  description: "Background, experience, page builds, tools, and contact details for Reymart Sarigumba.",
+  title: "About",
+  description: ABOUT_DESCRIPTION,
+  openGraph: {
+    title: "About Reymart Sarigumba",
+    description: ABOUT_DESCRIPTION,
+    type: "website",
+    siteName: "Reymart Sarigumba",
+  },
+  twitter: { card: "summary", title: "About Reymart Sarigumba", description: ABOUT_DESCRIPTION },
 };
 
 const ROLES = [
   {
     role: "Senior SEO & GEO Specialist",
     company: "Rocket Clicks",
-    period: "Dec 2024 – Nov 2026",
+    period: "Dec 2024 - Nov 2026",
     detail: "Partner with SEO leads, directors, and account managers on client SEO strategy, AEO/GEO content systems, technical audits, local SEO, and AI visibility tracking.",
   },
   {
     role: "SEO & GEO Specialist",
     company: "Dream Assurance Group",
-    period: "2023 – 2025 · Part-time, project-to-project",
+    period: "2023 - 2025 · Part-time, project-to-project",
     detail: "Led end-to-end in-house SEO alongside the CEO, covering site migration, technical SEO, content, JSON-LD schema, internal linking, local SEO, GTM/GA4 tracking, and AI-assisted content workflows.",
   },
   {
     role: "SEO & SGE Specialist",
     company: "First Page",
-    period: "2022 – 2023",
+    period: "2022 - 2023",
     detail: "Ran technical SEO audits, keyword research, content optimization, schema markup, and SERP-feature updates for client sites across APAC.",
   },
   {
     role: "SEO Specialist / Media Buyer",
     company: "INITIA Group",
-    period: "2020 – 2022",
+    period: "2020 - 2022",
     detail: "Managed local, on-page, and off-page SEO alongside paid media campaigns for ecommerce and local service brands.",
   },
   {
     role: "Content Strategist / Senior SEO Content Writer",
     company: "iPrice Group",
-    period: "2017 – 2020",
+    period: "2017 - 2020",
     detail: "Wrote and optimized short- and long-form SEO content across product landing pages and editorial blogs.",
   },
 ];
