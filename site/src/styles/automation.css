@@ -562,17 +562,6 @@
   text-transform: uppercase;
 }
 
-.automation .output-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1.6;
-  color: var(--dark-muted);
-}
-
 .automation .run-row {
   display: flex;
   align-items: center;
@@ -800,7 +789,6 @@
   .automation .caption b { text-align: left; font-size: 10px; }
   .automation .code-wrap { padding: 14px; min-height: 0; }
   .automation .code-wrap pre { font-size: 8.5px; max-height: none; }
-  .automation .output-meta { font-size: 8px; flex-direction: column; gap: 3px; }
   .automation .run-row { gap: 8px; }
   .automation .run-btn { padding: 9px 13px; font-size: 8px; }
   .automation .auto-stats { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }

@@ -32,7 +32,6 @@ const WORKFLOWS = [
       image: "/automation/scu-overview.webp",
       alt: "Service Credit Union technical SEO audit workbook showing 2,881 URLs, active 4xx findings, redirect chains, and prioritized fixes.",
       caption: "68-sheet workbook · 2,881 URLs crawled",
-      meta: ["152 active 4xx after 403 QA", "40 redirect chains reviewed"],
       evidence: [
         {
           label: "Overview",
@@ -102,7 +101,6 @@ const WORKFLOWS = [
       alt: "Generated Dream Assurance blog preview showing related articles at desktop width.",
       mobileAlt: "Generated Dream Assurance mobile preview showing article copy and sticky CTA.",
       caption: "4 page types · 82 QA artifacts · 3 viewports",
-      meta: ["390 / 1440 / 3840 previews", "Responsive CTA & related-query checks"],
     },
   },
   {
@@ -132,7 +130,6 @@ const WORKFLOWS = [
       type: "schema",
       browser: "NeuroEndoMKE · final JSON-LD",
       caption: "Final JSON-LD graph · validator report · QA evidence",
-      meta: ["MedicalWebPage @graph", "Human fact-check before release"],
     },
   },
 ];
@@ -435,9 +432,6 @@ export default function AutomationSection() {
               )}
               {output.type === "schema" && <SchemaOutput />}
               <div className="caption"><span>Actual output</span><b>{output.caption}</b></div>
-            </div>
-            <div className="output-meta">
-              {output.meta.map((item) => <span key={item}>{item}</span>)}
             </div>
             <div className="run-row">
               <button className="run-btn" type="button" onClick={run} disabled={running} data-automation-run="true" data-automation={workflow.id} data-client={workflow.client}>
