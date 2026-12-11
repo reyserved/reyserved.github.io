@@ -22,17 +22,53 @@ const WORKFLOWS = [
       "setting fix priorities, assigning SEO and dev tickets, aligning with client goals, and reviewing changes before they go live.",
     log: [
       "sitemap fetched · 2,881 URLs",
-      "403 revalidation · 152 active 3xx actions",
+      "403 revalidation · 152 active 4xx actions",
       "68 issue sheets built",
       "prioritized workbook ready",
     ],
     output: {
       type: "audit",
       browser: "SCU technical audit · workbook overview",
-      image: "/automation/scu-overview.png",
-      alt: "Service Credit Union technical SEO audit workbook showing 2,881 URLs, 152 3xx actions, 590 redirect chains, and prioritized findings.",
+      image: "/automation/scu-overview.webp",
+      alt: "Service Credit Union technical SEO audit workbook showing 2,881 URLs, active 4xx findings, redirect chains, and prioritized fixes.",
       caption: "68-sheet workbook · 2,881 URLs crawled",
-      meta: ["152 3xx actions after 403 QA", "590 redirect chains reviewed"],
+      meta: ["152 active 4xx after 403 QA", "40 redirect chains reviewed"],
+      evidence: [
+        {
+          label: "Overview",
+          title: "Workbook overview",
+          caption: "68 sheets · 2,881 URLs crawled",
+          src: "/automation/scu-overview.webp",
+          alt: "Service Credit Union technical SEO audit workbook overview showing crawl scope and headline findings.",
+        },
+        {
+          label: "Priorities",
+          title: "Prioritized fixes",
+          caption: "P0 access and redirect fixes ranked first",
+          src: "/automation/scu-priorities.webp",
+          alt: "Prioritized technical SEO fixes worksheet ranking P0 access and redirect issues.",
+        },
+        {
+          label: "Issues",
+          title: "Issue summary",
+          caption: "Every finding linked to its source worksheet",
+          src: "/automation/scu-issues.webp",
+          alt: "Issue summary worksheet linking each technical finding to its source worksheet.",
+        },
+        {
+          label: "PageSpeed",
+          title: "PageSpeed & CWV",
+          caption: "207 URLs · lab and field signals kept separate",
+          src: "/automation/scu-pagespeed.webp",
+          alt: "PageSpeed and Core Web Vitals worksheet showing Lighthouse and CrUX coverage.",
+        },
+      ],
+    },
+    download: {
+      href: "/automation/downloads/service-credit-union-technical-audit-2026-08-public.xlsx",
+      label: "Download sample audit (XLSX)",
+      helper: "Sanitized · 68 sheets · 2,881 URLs",
+      aria: "Download the sanitized Service Credit Union technical audit workbook",
     },
   },
   {
@@ -144,7 +180,11 @@ export default function AutomationSection() {
   const [logs, setLogs] = useState([]);
   const [running, setRunning] = useState(false);
   const [lightbox, setLightbox] = useState(null);
+  const [auditSlide, setAuditSlide] = useState(0);
+  const [scan, setScan] = useState(0);
   const timers = useRef([]);
+  const reelHover = useRef(false);
+  const reelManual = useRef(false);
   const workflow = WORKFLOWS[active];
 
   const clearTimers = useCallback(() => {
@@ -157,12 +197,20 @@ export default function AutomationSection() {
     setDone([]);
     setLogs([]);
     setRunning(true);
+    reelManual.current = false;
+    setAuditSlide(0);
+    setScan((value) => value + 1);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const speed = reduce ? 0 : 420;
+    const evidenceCount = workflow.output.evidence?.length || 1;
     workflow.steps.forEach((_, index) => {
       timers.current.push(
         setTimeout(() => {
           setDone((current) => [...current, index]);
+          if (workflow.id === "audit" && !reelManual.current && !reelHover.current) {
+            setAuditSlide(Math.min(index, evidenceCount - 1));
+            setScan((value) => value + 1);
+          }
         }, speed * (index + 1))
       );
     });
@@ -174,7 +222,13 @@ export default function AutomationSection() {
       );
     });
     timers.current.push(
-      setTimeout(() => setRunning(false), speed * (workflow.steps.length + 1) + 180)
+      setTimeout(() => {
+        setRunning(false);
+        if (workflow.id === "audit" && !reelManual.current) {
+          setAuditSlide(evidenceCount - 1);
+          setScan((value) => value + 1);
+        }
+      }, speed * (workflow.steps.length + 1) + 180)
     );
   }, [clearTimers, workflow]);
 
@@ -200,6 +254,16 @@ export default function AutomationSection() {
   };
 
   const output = workflow.output;
+  const slides = output.evidence || [];
+  const slide = slides[auditSlide] || slides[0] || null;
+
+  const selectSlide = (index) => {
+    if (!slides.length) return;
+    reelManual.current = true;
+    const next = ((index % slides.length) + slides.length) % slides.length;
+    setAuditSlide(next);
+    setScan((value) => value + 1);
+  };
 
   return (
     <section className="automation" id="automation" aria-labelledby="automation-title">
@@ -279,18 +343,65 @@ export default function AutomationSection() {
           <div className={`output${done.length === workflow.steps.length ? " is-ready" : ""}`}>
             <div className="output-shell">
               <div className="browser-bar"><i /><i /><i /><em>{output.browser}</em></div>
-              {output.type === "audit" && (
-                <button
-                  className="shot shot--audit"
-                  type="button"
-                  onClick={() => setLightbox({ src: output.image, alt: output.alt })}
-                  aria-label="Open full SCU audit screenshot"
-                  data-automation-output="workbook"
-                  data-automation={workflow.id}
-                  data-client={workflow.client}
+              {output.type === "audit" && slide && (
+                <div
+                  className="reel"
+                  onMouseEnter={() => { reelHover.current = true; }}
+                  onMouseLeave={() => { reelHover.current = false; }}
                 >
-                  <img src={output.image} alt={output.alt} />
-                </button>
+                  <div className="reel-stage">
+                    <button
+                      className="shot shot--audit"
+                      type="button"
+                      onClick={() => setLightbox({ src: slide.src, alt: slide.alt })}
+                      aria-label={`Open ${slide.title} at full size`}
+                      data-automation-output="workbook"
+                      data-automation={workflow.id}
+                      data-client={workflow.client}
+                    >
+                      <img src={slide.src} alt={slide.alt} />
+                      <span className="reel-caption">
+                        <span>
+                          <b>{slide.title}</b>
+                          <small>{slide.caption}</small>
+                        </span>
+                        <span className="reel-count">{auditSlide + 1} / {slides.length}</span>
+                      </span>
+                      <span key={scan} className={scan ? "reel-scan is-scanning" : "reel-scan"} aria-hidden="true" />
+                    </button>
+                    <button
+                      className="reel-arrow reel-arrow--prev"
+                      type="button"
+                      onClick={() => selectSlide(auditSlide - 1)}
+                      aria-label="Previous audit evidence slide"
+                    >
+                      ←
+                    </button>
+                    <button
+                      className="reel-arrow reel-arrow--next"
+                      type="button"
+                      onClick={() => selectSlide(auditSlide + 1)}
+                      aria-label="Next audit evidence slide"
+                    >
+                      →
+                    </button>
+                  </div>
+                  <div className="reel-strip" role="group" aria-label="SCU audit evidence slides">
+                    {slides.map((item, index) => (
+                      <button
+                        className={`reel-thumb${auditSlide === index ? " is-active" : ""}`}
+                        type="button"
+                        key={item.src}
+                        onClick={() => selectSlide(index)}
+                        aria-label={`Show ${item.title}`}
+                        aria-current={auditSlide === index ? "true" : undefined}
+                      >
+                        <img src={item.src} alt="" />
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
               {output.type === "content" && (
                 <div className="device-row">
@@ -335,6 +446,21 @@ export default function AutomationSection() {
               <span className={`run-status${!running && done.length === workflow.steps.length ? " is-live" : ""}`}>
                 {running ? "Running" : done.length === workflow.steps.length ? "Done · ready for human review" : "Ready"}
               </span>
+              {workflow.download ? (
+                <a
+                  className="auto-download"
+                  href={workflow.download.href}
+                  download
+                  aria-label={workflow.download.aria}
+                  data-automation-cta="scu_audit_workbook"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                  <span>
+                    <b>{workflow.download.label}</b>
+                    <small>{workflow.download.helper}</small>
+                  </span>
+                </a>
+              ) : null}
             </div>
             <div className="log" aria-live="polite">
               {logs.map((line, index) => <div key={`${line}-${index}`}>{line}</div>)}
